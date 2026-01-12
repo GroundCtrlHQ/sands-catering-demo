@@ -1,0 +1,265 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* EXACT Sands Catering colors from design.json */
+  --sands-red: #c05959;
+  --sands-green: #90afa2;
+  --sands-blue: #82acdd;
+  --sands-rose: #f2e9ec;
+  --sands-grey: #5b6670;
+  --sands-text: #000000;
+
+  /* PRD Status Colors */
+  --status-not-started: #6b7280;
+  --status-prepping: #3b82f6;
+  --status-cooking: #f59e0b;
+  --status-ready: #22c55e;
+  --alert-red: #ef4444;
+
+  /* Kitchen Dark Mode */
+  --kitchen-dark: #1f2937;
+
+  /* Clean Design Tokens - NO glassmorphism */
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #c05959;
+  --primary-foreground: #ffffff;
+  --secondary: #90afa2;
+  --secondary-foreground: #ffffff;
+  --muted: #f2e9ec;
+  --muted-foreground: #5b6670;
+  --accent: #82acdd;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #f3f4f6;
+  --ring: #c05959;
+  --radius: 0.5rem;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: #1f2937;
+  --foreground: #f9fafb;
+  --card: #374151;
+  --card-foreground: #f9fafb;
+  --primary: #c05959;
+  --primary-foreground: #ffffff;
+  --secondary: #90afa2;
+  --secondary-foreground: #ffffff;
+  --muted: #4b5563;
+  --muted-foreground: #9ca3af;
+  --accent: #82acdd;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #4b5563;
+  --input: #374151;
+  --ring: #c05959;
+}
+
+@theme inline {
+  --font-sans: "Poppins", "Poppins Fallback", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Sands Brand Colors */
+  --color-sands-red: #c05959;
+  --color-sands-green: #90afa2;
+  --color-sands-blue: #82acdd;
+  --color-sands-rose: #f2e9ec;
+  --color-sands-grey: #5b6670;
+  --color-kitchen-dark: #1f2937;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-alert: #ef4444;
+  --color-status-not-started: #6b7280;
+  --color-status-prepping: #3b82f6;
+  --color-status-cooking: #f59e0b;
+  --color-status-ready: #22c55e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 0.9em;
+    line-height: 1.4;
+  }
+  /* Typography per design.json */
+  h1 {
+    color: var(--sands-green);
+    font-weight: normal;
+    line-height: 1.2;
+  }
+  h2,
+  h3 {
+    color: var(--sands-red);
+    line-height: 1.2;
+  }
+  a {
+    color: var(--sands-red);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Sands-style outlined button per design.json */
+.btn-sands {
+  display: inline-block;
+  padding: 1em;
+  color: var(--sands-red);
+  border: 1px solid var(--sands-red);
+  background-color: transparent;
+  transition: all 0.2s ease-in;
+  cursor: pointer;
+}
+.btn-sands:hover {
+  background-color: var(--sands-red);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Kitchen dark mode card */
+.kitchen-card {
+  background: #374151;
+  border: 1px solid #4b5563;
+  border-radius: 0.75rem;
+}
+
+/* Kanban styling */
+.kanban-column {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+}
+
+.kanban-column-dark {
+  background: #374151;
+  border: 1px solid #4b5563;
+  border-radius: 0.75rem;
+}
+
+/* Kanban drag states */
+.kanban-card-dragging {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  transform: rotate(2deg);
+}
+
+/* Custom scrollbar for kanban */
+.kanban-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kanban-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.kanban-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.kanban-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Dark mode scrollbar */
+.dark .kanban-scroll::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+.dark .kanban-scroll::-webkit-scrollbar-thumb {
+  background: #4b5563;
+}
+
+/* Kitchen KDS animations */
+@keyframes pulse-subtle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes urgent-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    opacity: 0.95;
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+.animate-urgent-pulse {
+  animation: urgent-pulse 1.5s ease-in-out infinite;
+}
